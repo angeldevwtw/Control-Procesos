@@ -1,0 +1,132 @@
+/* Asistente: botón flotante, panel de chat, mensajes, escritura en vivo y caja de texto. */
+.chat-lanzador{position:fixed;right:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:7px 18px 7px 9px;
+  background:var(--primario);color:#fff;font-weight:600;box-shadow:0 10px 28px -8px rgba(82,19,128,.55);transition:transform .15s,background .15s}
+.chat-lanzador:hover{background:var(--primario-hover);transform:translateY(-1px)}
+
+.chat-panel{position:fixed;right:18px;bottom:18px;z-index:50;width:min(420px,calc(100vw - 36px));height:min(640px,calc(100vh - 36px));
+  display:flex;flex-direction:column;background:var(--blanco);border:1px solid var(--borde);border-radius:16px;
+  box-shadow:0 24px 60px -18px rgba(28,28,33,.35);overflow:hidden;animation:chat-abrir .18s ease-out;transform-origin:bottom right}
+@keyframes chat-abrir{from{opacity:0;transform:scale(.96) translateY(8px)}}
+
+.chat-enc{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;border-bottom:1px solid var(--borde-suave)}
+.chat-enc>div{flex:1;min-width:0}
+.chat-enc b{display:block;font-size:14px;line-height:1.2}
+.chat-enc small{color:var(--texto-3);font-size:11.5px}
+.chat-avatar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--suave);color:var(--primario);flex:none}
+.chat-avatar.chico{width:24px;height:24px;border-radius:7px;margin-top:1px}
+.chat-avatar.grande{width:44px;height:44px;border-radius:13px}
+
+.chat-historial{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:16px;scroll-behavior:auto}
+.chat-msg{display:flex;gap:9px}
+.chat-msg.entra{animation:chat-entra .22s ease-out}
+@keyframes chat-entra{from{opacity:0;transform:translateY(6px)}}
+.chat-msg.usuario{justify-content:flex-end}
+.chat-burbuja{background:var(--suave);color:var(--texto);border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-pregunta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:85%}
+.chat-pregunta .chat-burbuja{max-width:100%}
+.chat-origen{color:var(--secundario);font-size:11.5px}
+.chat-cuerpo{flex:1;min-width:0}
+.chat-texto{line-height:1.55;overflow-wrap:anywhere}
+.chat-texto p{margin:0 0 8px}
+.chat-texto ul,.chat-texto ol{margin:0 0 8px;padding-left:20px}
+.chat-texto li{margin:2px 0}
+.chat-texto blockquote{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--secundario);background:var(--fondo);border-radius:0 8px 8px 0;color:var(--texto-2)}
+.chat-texto blockquote > :last-child{margin-bottom:0}
+.chat-texto>:last-child{margin-bottom:0}
+.chat-texto strong{font-weight:600}
+.chat-nota{font-size:12px;color:var(--texto-3);font-style:italic}
+.chat-nota.error{color:var(--mal);font-style:normal}
+
+/* escritura en vivo: cursor que parpadea al final y tres puntos mientras llega el primer pedazo */
+/* cursor fijo mientras fluye el texto: si parpadeara, se reiniciaría en cada cuadro y se vería titilar */
+.chat-cursor{display:inline-block;width:8px;height:8px;margin-left:4px;vertical-align:1px;border-radius:50%;background:var(--secundario);opacity:.75}
+.chat-pensando{display:inline-flex;align-items:center;gap:4px;padding:8px 0}
+.chat-pensando>span{margin-left:6px;font-size:12px;color:var(--texto-3)}
+.chat-pensando i{width:6px;height:6px;border-radius:50%;background:var(--texto-3);animation:chat-punto 1.2s infinite ease-in-out}
+.chat-pensando i:nth-child(2){animation-delay:.15s}
+.chat-pensando i:nth-child(3){animation-delay:.3s}
+@keyframes chat-punto{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+.chat-pie-msg:empty{display:none}
+.chat-pie-msg{animation:aparecer .2s ease-out}
+.chat-acciones{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chat-copiar{border:0;background:none;padding:4px 0 0;font-size:11.5px;color:var(--texto-3)}
+.chat-copiar:hover{color:var(--secundario)}
+
+.chat-vacio{margin:auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px}
+.chat-vacio h3{margin:6px 0 0;font-size:16px}
+.chat-vacio p{margin:0 0 10px;color:var(--texto-2);max-width:300px}
+.chat-sugerencias{display:flex;flex-direction:column;gap:6px;width:100%}
+.chat-sugerencias button{border:1px solid var(--borde);background:var(--blanco);border-radius:10px;padding:9px 12px;text-align:left;color:var(--texto-2)}
+.chat-sugerencias button:hover{border-color:var(--secundario);background:var(--suave);color:var(--primario)}
+
+/* modos: Conversar, Redactar, Analizar */
+.chat-modos{padding:8px 12px;border-bottom:1px solid var(--borde-suave)}
+.chat-modos .segmento{display:flex;width:100%}
+.chat-modos .segmento button{flex:1}
+
+/* gráfica abierta con Preguntar */
+.chat-adjunto-zona{display:flex;flex-direction:column;gap:6px}
+.chat-adjunto-zona:empty{display:none}
+.chat-adjunto{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--primario);background:var(--suave);border:1px solid var(--borde-morado);border-radius:10px;padding:4px 4px 4px 10px}
+.chat-adjunto-texto{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.chat-adjunto .icono-boton{width:24px;height:24px}
+.chat-sugerencias.fila{flex-direction:row;flex-wrap:wrap}
+.chat-sugerencias.fila button{padding:5px 10px;font-size:12px;border-radius:999px}
+
+.chat-pie{padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px}
+.chat-pie small{color:var(--texto-3);font-size:11px;text-align:center}
+.chat-caja{display:flex;align-items:flex-end;gap:6px;border:1px solid var(--borde);border-radius:14px;padding:6px 6px 6px 12px;background:var(--blanco)}
+.chat-caja:focus-within{border-color:var(--secundario);box-shadow:0 0 0 3px var(--seleccion)}
+.chat-caja textarea{border:0;box-shadow:none;padding:5px 0;min-height:0;resize:none;max-height:140px}
+.chat-caja textarea:focus{box-shadow:none}
+.chat-enviar{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:9px;background:var(--primario);color:#fff;flex:none}
+.chat-enviar:hover:not(:disabled){background:var(--primario-hover)}
+.chat-enviar:disabled{background:var(--neutro-2);cursor:default}
+.chat-detener{width:10px;height:10px;border-radius:2px;background:#fff}
+
+@media (max-width:860px){
+  .chat-lanzador{right:16px;bottom:16px}
+  .chat-panel{inset:0;width:100%;height:100%;border-radius:0;border:0}
+}
+
+/* Configuración → Asistente */
+.asistente-config .segmento{align-self:flex-start}
+.asistente-config .rejilla-campos{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.reglas-modelo{margin:0;white-space:pre-wrap;background:var(--fondo);border:1px solid var(--borde-suave);border-radius:10px;padding:14px 16px;font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--texto-2);max-height:360px;overflow:auto}
+.sub-tit{margin:16px 0 6px;font-size:13px}
+.lista-consultas{margin:0;padding-left:18px;color:var(--texto-2);font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.lista-consultas code{color:var(--primario);font-size:12px}
+.chat-meta{display:flex;align-items:center;gap:10px;padding-top:4px}
+.chat-meta .chat-copiar{padding:0}
+.chat-meta span{font-size:11px;color:var(--texto-3)}
+.chat-meta span::before{content:"·";margin-right:10px}
+.chat-advertencia{display:flex;align-items:flex-start;gap:6px;margin:10px 0 0!important;padding:8px 10px;border-radius:8px;background:var(--alerta-suave);color:var(--alerta);font-size:12.5px;line-height:1.45}
+.chat-advertencia .ico-svg{margin-top:1px}
+
+/* botón minimizado: punto que palpita mientras escribe y punto fijo cuando hay respuesta sin ver */
+.chat-lanzador{position:fixed}
+.chat-lanzador.escribiendo::after,.chat-lanzador.sin-leer::after{content:"";position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--fondo)}
+.chat-lanzador.escribiendo::after{background:#c9a6e6;animation:chat-latido 1.2s ease-in-out infinite}
+.chat-lanzador.sin-leer::after{background:var(--mal);animation:none}
+@keyframes chat-latido{50%{transform:scale(.7);opacity:.6}}
+
+/* mascota: cabeza lavanda (blanca sobre el botón morado), pantalla morada, ojos menta que parpadean y antena que se enciende al escribir */
+.chat-avatar:has(.mascota){background:none}
+.mascota{display:inline-grid;place-items:center;line-height:0}
+.mascota .m-cabeza{fill:#e9dcf4}
+.mascota .m-antena{stroke:#e9dcf4}
+.mascota .m-pantalla{fill:var(--primario)}
+.mascota .m-ojo{fill:#8ef0d6;transform-box:fill-box;transform-origin:center;animation:mascota-parpadeo 4.5s infinite}
+.mascota .m-boca{stroke:#8ef0d6}
+.mascota .m-mejilla{fill:#f29bbd;opacity:.7}
+.mascota .m-luz{fill:var(--g-alerta)}
+.chat-lanzador .m-cabeza{fill:#fff}
+.chat-lanzador .m-antena{stroke:#fff}
+.chat-lanzador .m-pantalla{fill:#2e0a4a}
+.chat-lanzador:hover .mascota svg{animation:mascota-saludo .5s ease-in-out}
+.chat-lanzador.escribiendo .m-luz,.chat-panel.escribiendo .chat-enc .m-luz{animation:mascota-luz 1.2s ease-in-out infinite}
+@keyframes mascota-parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mascota-luz{50%{opacity:.35}}
+@keyframes mascota-saludo{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.mascota *,.mascota svg{animation:none!important}}

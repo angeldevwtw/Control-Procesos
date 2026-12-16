@@ -1,0 +1,64 @@
+# Pipeline de Control de Procesos en Azure DevOps: corre al subir cambios a main.
+# Hace lo mismo que servidor/PUBLICAR.bat: las pruebas del servidor (base propia en LocalDB que se crea y se borra)
+# y las de la pantalla (Node); si todo pasa, publica la aplicación y deja ControlProcesos.zip como artefacto.
+# El release (copiar el paquete al IIS de CB-WSEAZCOLB03I) es aparte y se ejecuta a mano.
+# Las variables del grupo de aplicaciones (base, asistente, correo) viven en IIS: ni este pipeline ni el release las tocan.
+# Si cambian las tablas, base/esquema.sql se corre en SSMS antes del release.
+
+trigger:
+  branches:
+    include: [main]
+
+pr: none
+
+pool:
+  vmImage: windows-latest   # trae SQL LocalDB; si IAT exige sus propios agentes: name: <grupo de agentes>
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+steps:
+  - task: UseDotNet@2
+    displayName: .NET según global.json
+    inputs:
+      useGlobalJson: true
+      workingDirectory: servidor
+
+  - task: UseNode@1
+    displayName: Node
+    inputs:
+      version: 22.x
+
+  - script: sqllocaldb start MSSQLLocalDB
+    displayName: Encender LocalDB para las pruebas
+
+  - script: dotnet test servidor/ControlProcesos.Pruebas --configuration Release --logger trx --results-directory $(Agent.TempDirectory)/pruebas
+    displayName: Pruebas del servidor
+
+  - task: PublishTestResults@2
+    displayName: Resultados de las pruebas
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '$(Agent.TempDirectory)/pruebas/*.trx'
+
+  - script: node --test pruebas
+    displayName: Pruebas de la pantalla
+
+  - script: dotnet publish servidor/ControlProcesos --configuration Release --output $(Build.ArtifactStagingDirectory)/publicado
+    displayName: Publicar la aplicación
+
+  - task: ArchiveFiles@2
+    displayName: Armar ControlProcesos.zip
+    inputs:
+      rootFolderOrFile: $(Build.ArtifactStagingDirectory)/publicado
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: $(Build.ArtifactStagingDirectory)/ControlProcesos.zip
+
+  - task: PublishPipelineArtifact@1
+    displayName: Guardar el paquete para el release
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/ControlProcesos.zip
+      artifact: ControlProcesos

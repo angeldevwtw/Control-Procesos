@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de Procesos Empleados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- estilos: de lo general a lo particular; responsivo al final -->
+<link rel="stylesheet" href="estilos/base.css">
+<link rel="stylesheet" href="estilos/estructura.css">
+<link rel="stylesheet" href="estilos/componentes.css">
+<link rel="stylesheet" href="estilos/graficos.css">
+<link rel="stylesheet" href="estilos/pantallas.css">
+<link rel="stylesheet" href="estilos/asistente.css">
+<link rel="stylesheet" href="estilos/responsivo.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- datos: un catálogo por espacio (País › Grupo › Empresa › Proyecto) generado desde su check list, lo que manda el servidor (nada en la demo), el espacio en uso y el logo de los correos -->
+<script src="js/datos/catalogo.js"></script>
+<script src="js/datos/servidor.js"></script>
+<script src="js/datos/espacio.js"></script>
+<script src="js/datos/logo_correo.js"></script>
+
+<!-- lógica: reglas y cálculos, sin nada de pantalla -->
+<script src="js/logica/fechas.js"></script>
+<script src="js/logica/periodicidad.js"></script>
+<script src="js/logica/ausencias.js"></script>
+<script src="js/logica/ejecuciones.js"></script>
+<script src="js/logica/indicadores.js"></script>
+<script src="js/logica/roles.js"></script>
+<script src="js/logica/demo.js"></script>
+<script src="js/logica/almacenamiento.js"></script>
+<script src="js/logica/acciones.js"></script>
+<script src="js/logica/actividades.js"></script>
+<script src="js/logica/permisos.js"></script>
+<script src="js/logica/consultas.js"></script>
+<script src="js/logica/alertas.js"></script>
+<script src="js/logica/correos.js"></script>
+<script src="js/logica/reportes.js"></script>
+<script src="js/logica/controles.js"></script>
+<script src="js/logica/lecturas.js"></script>
+<script src="js/logica/presentacion.js"></script>
+<script src="js/logica/asistente.js"></script>
+<!-- llave local del asistente (fuera de git): junto a mvp/ en el proyecto, o junto a index.html en el .zip que se comparte;
+     si no existe ninguna, el chat usa lo de Configuración o responde con reglas -->
+<script src="../asistente.local.js"></script>
+<script src="asistente.local.js"></script>
+<script src="js/logica/asistente_modelo.js"></script>
+<script src="js/logica/asistente_proveedor.js"></script>
+
+<!-- interfaz: piezas visuales reutilizables -->
+<script src="js/interfaz/dom.js"></script>
+<script src="js/interfaz/iconos.js"></script>
+<script src="js/interfaz/formatos.js"></script>
+<script src="js/interfaz/componentes.js"></script>
+<script src="js/interfaz/ayuda.js"></script>
+<script src="js/interfaz/exportar.js"></script>
+<script src="js/interfaz/eml.js"></script>
+<script src="js/interfaz/contenido_correo.js"></script>
+<script src="js/interfaz/plantilla_correo.js"></script>
+<script src="js/interfaz/correo_directivo.js"></script>
+<script src="js/interfaz/graficos.js"></script>
+<script src="js/interfaz/presentacion_pptx.js"></script>
+<script src="js/interfaz/estructura.js"></script>
+
+<!-- vistas: una por pantalla -->
+<script src="js/vistas/correo.js"></script>
+<script src="js/vistas/trazabilidad.js"></script>
+<script src="js/vistas/actividad_editar.js"></script>
+<script src="js/vistas/inicio.js"></script>
+<script src="js/vistas/procesos.js"></script>
+<script src="js/vistas/agenda.js"></script>
+<script src="js/vistas/calendario.js"></script>
+<script src="js/vistas/alertas.js"></script>
+<script src="js/vistas/reportes.js"></script>
+<script src="js/vistas/presentacion.js"></script>
+<script src="js/vistas/configuracion.js"></script>
+<script src="js/vistas/cuentas.js"></script>
+<script src="js/vistas/equipo.js"></script>
+<script src="js/vistas/asistente.js"></script>
+
+<!-- arranque -->
+<script src="js/app.js"></script>
+</body>
+</html>

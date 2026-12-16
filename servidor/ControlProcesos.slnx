@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ControlProcesos/ControlProcesos.csproj" />
+  <Project Path="ControlProcesos.Pruebas/ControlProcesos.Pruebas.csproj" />
+</Solution>

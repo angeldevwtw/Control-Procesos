@@ -1,0 +1,65 @@
+/* Variables de color (paleta WTW), tipografía, reinicio y controles de formulario y botones. */
+:root{
+  /* paleta WTW */
+  --primario:#521380; --primario-hover:#41056d; --secundario:#7f35b2; --suave:#f6f0fa; --seleccion:#efe4f7;
+  --serie:#742CA5;
+  /* superficies y texto */
+  --fondo:#f1eff5; --blanco:#fff; --borde:#e4e4ea; --borde-suave:#efeff3;
+  --texto:#1c1c21; --texto-2:#5c5c66; --texto-3:#8b8b96;
+  /* estados (texto y chips) */
+  --bien:#1d7a4f; --bien-suave:#e8f5ee; --alerta:#9a5b00; --alerta-suave:#fdf3e2; --mal:#c21f4f; --mal-suave:#fbedf1; --info:#2f5fa8; --info-suave:#eaf1fb;
+  /* estados (rellenos de gráficos) */
+  --g-bien:#1f9d63; --g-alerta:#e3a21a; --g-mal:#d23a5f; --g-info:#4a7fd0;
+  /* capas: fondo de la página < tarjetas; tonos neutros de apoyo */
+  --hover:#faf7fc; --gris:#f0f0f3; --pista:#f1f1f4; --tabla-enc:#fcfcfd; --neutro:#b9b9c4; --neutro-2:#c9c9d3; --borde-fuerte:#cfcfd8;
+  --borde-morado:#dcc8ea; --tooltip:#1c1c21; --velo:rgba(28,28,33,.36);
+  --radio:14px; --sombra:0 1px 2px rgba(28,28,33,.04),0 6px 20px -14px rgba(60,30,90,.18);
+  --fuente:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+/* modo oscuro: mismas capas, el fondo más oscuro que las tarjetas */
+:root[data-tema=oscuro]{color-scheme:dark;
+  --primario:#9454c8; --primario-hover:#a466d6; --secundario:#b98ae3; --suave:#2b2236; --seleccion:#3a2c4a; --serie:#9a5ccf;
+  --fondo:#121016; --blanco:#1c1922; --borde:#302b38; --borde-suave:#28242f;
+  --texto:#ece8f2; --texto-2:#b8b0c4; --texto-3:#8e869b;
+  --bien:#5fd39b; --bien-suave:#163126; --alerta:#f1bb55; --alerta-suave:#33280f; --mal:#ff7d9c; --mal-suave:#3b1a25; --info:#8fb6f0; --info-suave:#1a2537;
+  --g-bien:#2fb576; --g-alerta:#e7a929; --g-mal:#e0517a; --g-info:#5b8ee0;
+  --hover:#241f2c; --gris:#2a2531; --pista:#2c2733; --tabla-enc:#201c26; --neutro:#5f5869; --neutro-2:#4c4656; --borde-fuerte:#453f4e;
+  --borde-morado:#4b3960; --tooltip:#2e2838; --velo:rgba(0,0,0,.55);
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px -14px rgba(0,0,0,.7)}
+:root[data-tema=oscuro] .marca .logo{background:#fff;padding:4px 8px;border-radius:8px;box-sizing:content-box}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{transition:background .2s;background:var(--fondo);color:var(--texto);font:13.5px/1.45 var(--fuente);-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+svg{flex:none}
+.ico-svg{display:inline-flex}
+
+/* ---------- controles ---------- */
+select,input[type=text],input[type=search],input[type=email],input[type=password],textarea{
+  border:1px solid var(--borde);background-color:var(--blanco);border-radius:8px;padding:7px 10px;outline:none;width:100%;min-width:0;
+}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235c5c66' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center}
+select:focus,input:focus,textarea:focus{border-color:var(--secundario);box-shadow:0 0 0 3px var(--seleccion)}
+select:disabled{background-color:var(--fondo);cursor:not-allowed;color:var(--texto-2)}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+.select-chico{width:auto;padding:5px 28px 5px 10px;font-size:12.5px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--texto-2);font-weight:500;min-width:150px}
+.campo>span:first-child{letter-spacing:.01em}
+
+.boton{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--borde);background:var(--blanco);border-radius:8px;padding:7px 12px;font-weight:500;white-space:nowrap}
+.boton:hover{border-color:var(--borde-fuerte);background:var(--hover)}
+.boton.primario{background:var(--primario);border-color:var(--primario);color:#fff}
+.boton.primario:hover{background:var(--primario-hover)}
+.boton.chico{padding:4px 9px;font-size:12px;border-radius:7px}
+.boton.texto{border:0;background:none;color:var(--secundario);padding:6px 4px}
+.boton.texto:hover{text-decoration:underline}
+.icono-boton{display:inline-grid;place-items:center;width:34px;height:34px;border:0;background:none;border-radius:8px;color:var(--texto-2)}
+.icono-boton:hover{background:var(--fondo)}
+
+.segmento{display:inline-flex;background:var(--gris);border-radius:9px;padding:3px;gap:2px}
+.segmento button{border:0;background:none;padding:5px 11px;border-radius:7px;font-weight:500;color:var(--texto-2);white-space:nowrap;font-size:12.5px}
+.segmento button[aria-pressed=true]{background:var(--blanco);color:var(--texto);box-shadow:0 1px 2px rgba(0,0,0,.08)}

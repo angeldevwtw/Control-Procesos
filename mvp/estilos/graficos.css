@@ -1,0 +1,103 @@
+/* Gráficos: columnas, barras, composición, mapa de calor, matriz, tira de ejecuciones y tooltip. */
+/* tira de ejecuciones */
+.tira{display:inline-flex;gap:2px;align-items:center}
+.tira i{width:7px;height:16px;border-radius:2px;display:block}
+.tira.vacia{color:var(--texto-3);font-size:12px}
+.tira-grande{margin-bottom:12px}
+.tira-grande .tira{flex-wrap:wrap}
+.tira-grande .tira i{width:9px;height:20px}
+
+/* ---------- gráficos ---------- */
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--texto-2);margin-top:12px}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px}
+.atenuada{opacity:.32}
+
+.graf-columnas .columnas{display:flex;align-items:flex-end;gap:10px;height:220px;border-bottom:1px solid var(--borde);padding-top:20px}
+/* la tarjeta de columnas junto a otras más altas: las columnas crecen y llenan el alto */
+.graf-llena{display:flex;flex-direction:column}
+.graf-llena .graf-columnas{flex:1;display:flex;flex-direction:column}
+.graf-llena .graf-columnas .columnas{flex:1;height:auto;min-height:220px}
+.columna{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;padding:0;gap:4px;min-width:0;border-radius:6px 6px 0 0}
+.columna:hover .pila{filter:brightness(1.06)}
+.columna .tope{font-size:12px;font-weight:600;color:var(--texto);font-variant-numeric:tabular-nums}
+.columna .pila{width:min(56px,80%);display:flex;flex-direction:column-reverse;gap:2px;min-height:2px}
+.columna .pila i{display:block;min-height:2px}
+.columna .pila i:last-child{border-radius:4px 4px 0 0}
+.columna.sel .tope{color:var(--primario)}
+.ejes{display:flex;gap:10px;margin-top:6px}
+.ejes div{flex:1;text-align:center;font-size:11.5px;color:var(--texto-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.hbarras{display:flex;flex-direction:column;gap:2px}
+.hfila{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;gap:10px;align-items:center;border:0;background:none;padding:5px 6px;border-radius:6px;text-align:left;width:100%}
+.hfila:hover{background:var(--hover)}
+.hfila .nom{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hfila .n{text-align:right;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pista{position:relative;height:12px;background:var(--pista);border-radius:0 4px 4px 0}
+.barra-h{display:block;height:100%;background:var(--serie);border-radius:0 4px 4px 0;min-width:2px}
+.barra-h.bajo{background:var(--g-mal)}
+.hfila.sel .barra-h:not(.bajo){background:var(--primario)}
+.pista .meta{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--texto);opacity:.55;border-radius:1px}
+.nota-graf{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--texto-3);margin-top:8px;padding-left:6px}
+.bajo-ley{width:10px;height:10px;border-radius:3px;background:var(--g-mal);display:inline-block;margin-left:10px}
+.meta-ley{width:2px;height:12px;background:var(--texto);opacity:.55;display:inline-block}
+
+.composicion{display:flex;flex-direction:column;gap:12px}
+.barra-100{display:flex;gap:2px;height:22px}
+.barra-100 .seg{border:0;padding:0;min-width:3px}
+.barra-100 .seg:first-child{border-radius:4px 0 0 4px}.barra-100 .seg:last-child{border-radius:0 4px 4px 0}
+.comp-filas{display:flex;flex-direction:column}
+.comp-fila{display:grid;grid-template-columns:12px 1fr auto 56px;gap:10px;align-items:center;border:0;background:none;padding:6px;border-radius:6px;text-align:left;font-size:12.5px}
+.comp-fila:hover{background:var(--hover)}
+.comp-fila i{width:10px;height:10px;border-radius:3px}
+.comp-fila b{font-variant-numeric:tabular-nums}
+.comp-fila .pct{text-align:right;color:var(--texto-3);font-variant-numeric:tabular-nums}
+
+.calor{display:grid;gap:3px;overflow-x:auto}
+.calor-esq{min-height:1px}
+.calor-col,.calor-fila{border:0;background:none;padding:4px 6px;font-size:11.5px;color:var(--texto-2);border-radius:6px}
+.calor-col{text-align:center}
+.calor-fila{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calor-col:hover,.calor-fila:hover{background:var(--fondo)}
+.calor-col.sel,.calor-fila.sel{color:var(--primario);font-weight:600}
+.calor-celda{border:0;border-radius:4px;height:32px;font-size:11.5px;font-weight:600;color:var(--texto);font-variant-numeric:tabular-nums;padding:0}
+.calor-celda.oscura{color:#fff}
+.calor-celda.sin{background:repeating-linear-gradient(45deg,var(--pista) 0 4px,var(--blanco) 4px 8px);cursor:default}
+.calor-celda:hover:not(.sin){outline:2px solid var(--texto);outline-offset:1px}
+.calor-ley{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:11.5px;color:var(--texto-3);margin-top:8px}
+.degradado{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--serie) 12%,var(--blanco)),var(--serie))}
+
+.matriz tr.nivel-0 td{font-weight:600}
+.matriz tr.nivel-1 td{background:var(--tabla-enc)}
+.matriz tr.nivel-2 td{background:var(--hover);font-size:12.5px}
+.matriz td:first-child{max-width:520px}
+.sangria{display:inline-flex;align-items:center;gap:6px}
+.celda-pct{display:flex;align-items:center;gap:10px;min-width:150px}
+.celda-pct>span:last-child{width:46px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mini-pista{position:relative;flex:1;height:8px;background:var(--pista);border-radius:0 4px 4px 0}
+.mini-pista i{display:block;height:100%;background:var(--serie);border-radius:0 4px 4px 0}
+.mini-pista i.bajo{background:var(--g-mal)}
+.mini-pista .meta{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--texto);opacity:.5}
+
+#tooltip{position:fixed;z-index:100;display:none;background:var(--tooltip);color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;pointer-events:none;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#tooltip b{display:block;margin-bottom:4px}
+.fila-tt{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;min-width:170px}
+.fila-tt i{width:8px;height:8px;border-radius:2px}
+.fila-tt span{font-variant-numeric:tabular-nums}
+.pie-tt{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75)}
+.tira.elegible i{cursor:pointer}
+.tira.elegible i:hover{outline:2px solid var(--primario);outline-offset:1px}
+
+/* lectura bajo cada gráfica (reglas) y botón Preguntar (asistente) */
+.lectura-graf{margin-top:16px;padding-top:14px;border-top:1px solid var(--borde-suave);animation:aparecer-analisis .18s ease-out}
+.lectura-graf[hidden]{display:none}
+.lectura-enc{margin-bottom:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--primario)}
+.lectura-graf ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.lectura-graf li{position:relative;padding-left:16px;font-size:13px;line-height:1.5;color:var(--texto-2)}
+.lectura-graf li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--borde-morado)}
+.lectura-graf strong{color:var(--texto);font-weight:600;font-variant-numeric:tabular-nums}
+@keyframes aparecer-analisis{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.lectura-graf{animation:none}}
+.acciones-graf{display:flex;align-items:center;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.preguntar-graf{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.preguntar-graf .mascota{display:inline-grid}

@@ -1,0 +1,68 @@
+/* Ajustes para pantallas medianas y celulares (se carga al final). */
+/* ---------- pantallas medianas y móviles ---------- */
+@media (max-width:1100px){
+  .kpis.cinco{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r-2-1{grid-template-columns:1fr}
+  .barra .contexto{display:none}
+}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr;padding:0}
+  .lateral{display:none}
+  .menu-movil{display:inline-grid}
+  .barra{padding:10px 16px}
+  .fecha-hoy{display:none}
+  .contenido{padding:18px 16px 48px}
+  .kpis,.kpis.cinco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r2,.escalera{grid-template-columns:1fr}
+  .filtros .campo{flex:1 1 140px}
+  .pista-filtro{display:none}
+  .filtros .campo:has(.segmento){flex:1 1 100%;min-width:0}
+  .segmento{max-width:100%;overflow-x:auto}
+  .tarea .fecha{display:none}
+  .mini-kpis{grid-template-columns:1fr 1fr 1fr}
+  .cal-dia{min-height:64px;padding:4px}
+  .cal-festivo,.cal-punto{font-size:0;gap:0}
+}
+
+/* ---------- celulares: lo que se hace desde el teléfono (revisar la agenda, marcar, ver alertas) ---------- */
+@media (max-width:860px){
+  .barra{gap:8px}
+  .barra .buscador{flex:1 1 auto;min-width:0}
+  .barra .buscador input{min-width:0;width:100%}
+  .boton-ayuda,.cambiar-tema,.menu-movil{flex:none}
+  .boton-ayuda{padding:7px 9px}
+  /* con letra de menos de 16 px el iPhone acerca la pantalla al tocar un campo */
+  input,select,textarea{font-size:16px}
+  .pestanas{overflow-x:auto;scrollbar-width:none}
+  .pestanas::-webkit-scrollbar{display:none}
+  .pestanas button{flex:none;white-space:nowrap}
+  /* espacio al final para que el botón del asistente no tape lo último */
+  .contenido{padding-bottom:96px}
+  .chat-lanzador{padding:9px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .chat-lanzador>span:last-child{display:none}
+  /* agenda y listas: el nombre completo arriba y las etiquetas debajo */
+  .tarea{flex-wrap:wrap;align-items:flex-start;row-gap:6px}
+  .tarea .cuerpo{flex:1 1 calc(100% - 40px)}
+  .tarea .titulo{white-space:normal}
+  .tarea .lado{flex:1 1 100%;flex-wrap:wrap;padding-left:34px;gap:6px}
+  .tarea .check{margin-top:1px}
+  /* ausencias: cada una en su renglón, con el texto partido */
+  .franja-ausencias{flex-direction:column;align-items:stretch}
+  .franja-ausencias>button{align-self:flex-start}
+  .franja-lista{display:flex;flex-direction:column;gap:6px;width:100%}
+  .ausencia-chip{border-radius:12px;align-items:flex-start;padding:8px 10px}
+  .ausencia-abrir{flex-wrap:wrap}
+  /* modales casi a pantalla completa y con los botones a mano */
+  .velo{align-items:flex-end;padding:0}
+  .modal{width:100%;max-width:none;max-height:92dvh;border-radius:16px 16px 0 0}
+}
+/* procesos: cada actividad como una tarjeta, con el nombre de cada dato */
+@media (max-width:640px){
+  .tabla-tarjetas{min-width:0}
+  .tabla-tarjetas thead{display:none}
+  .tabla-tarjetas,.tabla-tarjetas tbody{display:block}
+  .tabla-tarjetas tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 16px;border-bottom:1px solid var(--borde-suave)}
+  .tabla-tarjetas td{display:block;padding:0;border:0;white-space:normal}
+  .tabla-tarjetas td:first-child,.tabla-tarjetas td.col-tira{grid-column:1/-1}
+  .tabla-tarjetas td[data-etiqueta]::before{content:attr(data-etiqueta);display:block;font-size:11px;color:var(--texto-3);margin-bottom:2px}
+}

@@ -1,0 +1,19 @@
+# Compilados y paquetes
+bin/
+obj/
+*.user
+servidor/publicado/
+*.zip
+
+# Insumos con datos de personas (el check list se lee con scripts/generar_catalogo.py)
+*.xlsx
+Insumos/
+
+# Llave del asistente para la demo local
+asistente.local.js
+
+# Editor y herramientas
+.vscode/
+.claude/
+CLAUDE.md
+__pycache__/
