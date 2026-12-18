@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using ControlProcesos.Datos;
+using ControlProcesos.Envio;
 using ControlProcesos.Seguridad;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,7 +40,8 @@ public static class EndpointsCambios
         api.MapPut("/avatar", GuardarAvatar);
     }
 
-    private static async Task<IResult> RegistrarCumplimiento(string espacio, NuevoCumplimiento c, ContextoControl db, ClaimsPrincipal p)
+    private static async Task<IResult> RegistrarCumplimiento(string espacio, NuevoCumplimiento c, ContextoControl db, ClaimsPrincipal p,
+        IServiceScopeFactory alcances)
     {
         if (await db.UsuarioEn(p, espacio) is not { } u) return Results.NotFound();
         if (await ActividadDe(db, espacio, c.Actividad) is not { } act) return Results.NotFound();
@@ -61,8 +63,28 @@ public static class EndpointsCambios
             PorRevisar = !aprobada, RevisadoEn = aprobada ? ahora : null, RevisadoPor = aprobada ? u.Nombre : null,
         });
         await db.SaveChangesAsync();
+        if (!aprobada) AvisarAprobacion(alcances, espacio, act.Codigo, c.Vence);
         return Results.NoContent();
     }
+
+    /// <summary>
+    /// El aviso a la líder sale aparte, para que marcar no espere a armar y enviar el correo; si falla, la marca ya quedó
+    /// y el error se registra (y queda en el historial de envíos si alcanzó a intentarlo).
+    /// </summary>
+    private static void AvisarAprobacion(IServiceScopeFactory alcances, string espacio, string actividad, DateOnly vence) =>
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                using var alcance = alcances.CreateScope();
+                try { await alcance.ServiceProvider.GetRequiredService<EnvioDiario>().AvisarAprobacion(espacio, actividad, vence); }
+                catch (Exception e)
+                {
+                    alcance.ServiceProvider.GetRequiredService<ILogger<EnvioDiario>>().LogWarning(e, "No salió el aviso de aprobación de {Actividad} ({Vence})", actividad, vence);
+                }
+            }
+            catch (ObjectDisposedException) { }   // la aplicación se estaba apagando
+        });
 
     /// <summary>La líder (o su reemplazo, o la dirección) aprueba la marca o la devuelve con el motivo. Nadie revisa lo que marcó.</summary>
     private static async Task<IResult> RevisarCumplimiento(string espacio, Revision r, ContextoControl db, ClaimsPrincipal p)

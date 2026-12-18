@@ -21,6 +21,23 @@ function primerHabilDesde(desde) {
 
 const lunesDeLaSemana = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
 
+/* Aviso inmediato a la líder de turno (o a quien la reemplaza) cuando alguien marca una ejecución que vence hoy o ya venció:
+   cuenta como cumplida el día de la aprobación, así que su demora la deja tarde o la hace escalar. Lo que vence después no lo
+   necesita: sale en el reporte diario. null si no aplica (no está por revisar, la marcó la propia líder o no hay líder). */
+function avisoAprobacion(estado, ahora, {actividad, vence}) {
+  globalThis.APP = {estado, ahora, usuario: null, cache: {}};
+  const hoy = iso(ahora);
+  if (vence > hoy) return null;
+  const mes = inicioMes(new Date(`${vence}T00:00`));
+  const ej = ejecuciones(estado, mes, mes, ahora).find(e => e.act.id === actividad && iso(e.vence) === vence && e.porRevisar);
+  if (!ej) return null;
+  const lider = liderDe(estado, ej.act.coordinacion, hoy);
+  if (!lider || lider === ej.porRevisar.por) return null;
+  const c = contenidoDe(correoAprobacion(ej, lider));
+  return {destinatario: lider, rol: "aviso de aprobación", correo: estado.correos?.[lider] || "", alertas: 1,
+    asunto: c.asunto, html: htmlCorreo(c, "cid:logo-wtw", {automatico: true}), texto: textoPlano(c, Infinity, {automatico: true})};
+}
+
 function correosDelDia(estado, ahora, opciones = {}) {
   const op = {...OPCIONES_CORREOS, ...opciones};
   globalThis.APP = {estado, ahora, usuario: null, cache: {}};

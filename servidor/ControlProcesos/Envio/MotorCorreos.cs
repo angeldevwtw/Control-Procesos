@@ -26,23 +26,39 @@ public class MotorCorreos(string rutaPantalla, TimeZoneInfo zona)
 
     public CorreosDelDia Armar(string espacio, object catalogo, object estado, object opciones, DateTime ahora)
     {
+        var motor = Preparar(espacio, catalogo, estado);
+        motor.SetValue("OPCIONES_JSON", JsonSerializer.Serialize(opciones, Formato));
+        var json = motor.Evaluate($"JSON.stringify(correosDelDia(JSON.parse(ESTADO_JSON), {Fecha(ahora)}, JSON.parse(OPCIONES_JSON)))").AsString();
+        var resultado = JsonSerializer.Deserialize<ResultadoJs>(json, Formato)!;
+        return new CorreosDelDia(resultado.Fecha, resultado.Dia_habil, resultado.Correos, Logo(motor));
+    }
+
+    /// <summary>El aviso a la líder de una marca que espera su aprobación (correos_del_dia.js, avisoAprobacion); null si no aplica.</summary>
+    public (CorreoArmado? Correo, byte[] Logo) ArmarAvisoAprobacion(string espacio, object catalogo, object estado, string actividad, DateOnly vence, DateTime ahora)
+    {
+        var motor = Preparar(espacio, catalogo, estado);
+        motor.SetValue("ACTIVIDAD", actividad);
+        motor.SetValue("VENCE", vence.ToString("yyyy-MM-dd"));
+        var json = motor.Evaluate($"JSON.stringify(avisoAprobacion(JSON.parse(ESTADO_JSON), {Fecha(ahora)}, {{actividad: ACTIVIDAD, vence: VENCE}}))").AsString();
+        var correo = JsonSerializer.Deserialize<CorreoArmado?>(json, Formato);
+        return (correo, correo is null ? [] : Logo(motor));
+    }
+
+    private Engine Preparar(string espacio, object catalogo, object estado)
+    {
         var motor = new Engine(o => o.LocalTimeZone(zona).TimeoutInterval(TimeSpan.FromMinutes(2)).LimitRecursion(1000));
         motor.Execute("globalThis.window = globalThis;");
         motor.SetValue("ESPACIO_PEDIDO", espacio);
         motor.Execute($"window.ESPACIOS = [{JsonSerializer.Serialize(catalogo, Formato)}];");
         foreach (var archivo in Archivos)
             motor.Execute(File.ReadAllText(Path.Combine(rutaPantalla, "js", archivo)), archivo);
-
         motor.SetValue("ESTADO_JSON", JsonSerializer.Serialize(estado, Formato));
-        motor.SetValue("OPCIONES_JSON", JsonSerializer.Serialize(opciones, Formato));
-        var json = motor.Evaluate($"""
-            JSON.stringify(correosDelDia(JSON.parse(ESTADO_JSON),
-              new Date({ahora.Year}, {ahora.Month - 1}, {ahora.Day}, {ahora.Hour}, {ahora.Minute}), JSON.parse(OPCIONES_JSON)))
-            """).AsString();
-        var resultado = JsonSerializer.Deserialize<ResultadoJs>(json, Formato)!;
-        var logo = Convert.FromBase64String(motor.Evaluate("LOGO_CORREO.png").AsString());
-        return new CorreosDelDia(resultado.Fecha, resultado.Dia_habil, resultado.Correos, logo);
+        return motor;
     }
+
+    private static string Fecha(DateTime d) => $"new Date({d.Year}, {d.Month - 1}, {d.Day}, {d.Hour}, {d.Minute})";
+
+    private static byte[] Logo(Engine motor) => Convert.FromBase64String(motor.Evaluate("LOGO_CORREO.png").AsString());
 
     private record ResultadoJs(string Fecha, bool Dia_habil, List<CorreoArmado> Correos);
 }

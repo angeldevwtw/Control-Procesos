@@ -188,8 +188,39 @@ function contenidoReasignacion(correo) {
   };
 }
 
+/* aviso a la líder: la marca cuenta como cumplida el día que se aprueba, así que si vence hoy o ya venció, cada día sin aprobar
+   la deja tarde o la acerca a la dirección. Se arma como una alerta (detalle y escalamiento) para usar la misma plantilla */
+function contenidoAprobacion(correo) {
+  const ej = correo.ejecuciones[0], a = ej.act, m = ej.porRevisar, fechas = fechasEscalamiento(APP.estado, ej);
+  const alcanzado = ej.atraso ? NIVELES.indexOf(ej.nivel) : -1, siguiente = NIVELES.slice(1).find((n, i) => i + 1 > alcanzado);
+  const urgencia = ej.atraso ? `lleva ${fmtDias(ej.atraso)} de atraso` : "vence hoy";
+  const consejo = !ej.atraso ? "Si la apruebas hoy queda cumplida a tiempo; desde mañana contaría como cumplida tarde."
+    : siguiente ? `Cuenta como cumplida el día en que la apruebes y mientras tanto sigue sumando atraso: sin tu aprobación escala a ${siguiente === "Líder" ? "la líder" : "la dirección"} el ${fmtFecha(fechas[siguiente])}.`
+    : "Ya está escalada a la dirección: al aprobarla deja de escalar.";
+  const tono = !ej.atraso ? "info" : ej.nivel === "Dirección" ? "mal" : "alerta";
+  return {
+    tipo: "alerta",
+    asunto: `[Control de procesos] Por aprobar: ${tituloActividad(a)} (${urgencia})`,
+    preencabezado: `${m.por} la marcó como hecha · ${urgencia}`,
+    etiqueta: {texto: "Espera tu aprobación", tono},
+    titulo: `${m.por.split(" ")[0]} marcó una actividad que ${urgencia}`,
+    subtitulo: `${a.ramo} · ${a.proceso}`,
+    saludo: saludo(correo.para),
+    intro: `${m.por} la marcó como hecha y espera tu aprobación. ${consejo}`,
+    detalles: [
+      ["Actividad", tituloActividad(a)], ["Ramo y proceso", `${a.ramo} · ${a.proceso}`], ["Marcada por", `${m.por}, ${fmtFechaHora(m.fecha)}`],
+      ["Qué se hizo", m.nota || "Sin descripción"], ["Vence", fmtFechaLarga(ej.vence)], ["Estado", urgencia[0].toUpperCase() + urgencia.slice(1), tono === "info" ? "alerta" : tono],
+    ],
+    escalamiento: NIVELES.map((nivel, i) => ({
+      nivel: nivel === "Líder" ? `Líder · ${CATALOGO.lideres[a.coordinacion]}` : nivel, tono: TONO_NIVEL[nivel], alcanzado: i <= alcanzado,
+      detalle: `${i <= alcanzado ? "Desde el" : "Le llega el"} ${fmtFecha(fechas[nivel])}`,
+    })),
+    cierre: "Apruébala, o devuélvela con el motivo, desde tu Inicio o desde la ficha de la actividad en la herramienta. Este aviso sale sólo cuando lo marcado vence hoy o ya venció; lo demás te llega en el reporte diario.",
+  };
+}
+
 const contenidoDe = correo => ({alerta: contenidoAlerta, resumen: contenidoResumen, diario: contenidoDiario, tareas: contenidoTareas, escalamiento: contenidoEscalamiento,
-  reasignacion: contenidoReasignacion, directivo: contenidoDirectivo})[correo.tipo](correo);
+  reasignacion: contenidoReasignacion, directivo: contenidoDirectivo, aprobacion: contenidoAprobacion})[correo.tipo](correo);
 
 function textoPlano(c, maximoFilas = Infinity, {automatico = false} = {}) {
   const lineas = [c.saludo, "", c.intro, ""];

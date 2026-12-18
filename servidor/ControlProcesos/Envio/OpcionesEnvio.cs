@@ -23,6 +23,8 @@ public class OpcionesEnvio
     public string NombreRemitente { get; set; } = "Control de Procesos";
     /// <summary>Si los analistas también reciben su reporte diario (hoy solo líderes y dirección).</summary>
     public bool Analistas { get; set; }
+    /// <summary>Si la líder recibe un aviso al momento cuando le marcan algo que vence hoy o ya venció.</summary>
+    public bool AvisoAprobacion { get; set; } = true;
     public OpcionesSmtp Smtp { get; set; } = new();
     public OpcionesGraph Graph { get; set; } = new();
 

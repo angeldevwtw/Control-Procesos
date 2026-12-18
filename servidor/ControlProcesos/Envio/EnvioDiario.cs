@@ -59,6 +59,24 @@ public class EnvioDiario(ContextoControl db, IOptions<OpcionesEnvio> config, IWe
         return new ResumenEnvio(espacioId, fecha, resultado, registros);
     }
 
+    /// <summary>
+    /// Al marcar algo que vence hoy o ya venció, avisa enseguida a la líder de turno: la marca cuenta como cumplida el día que se
+    /// aprueba, así que su demora la deja tarde o la hace escalar. Se apaga con Envio:AvisoAprobacion = false.
+    /// </summary>
+    public async Task AvisarAprobacion(string espacioId, string actividad, DateOnly vence)
+    {
+        if (!opciones.AvisoAprobacion || opciones.Modo == OpcionesEnvio.Apagado) return;
+        var ahora = Ahora();
+        if (vence > DateOnly.FromDateTime(ahora)) return;
+        var espacio = await db.Espacios.AsNoTracking().SingleAsync(e => e.Id == espacioId);
+        var (correo, logo) = new MotorCorreos(RutaPantalla(), opciones.Zona()).ArmarAvisoAprobacion(espacioId,
+            (await EndpointsEspacios.Catalogos(db, new() { [espacioId] = Alcance.Todo })).Single(), await EstadoEspacio.Armar(espacio, db, Alcance.Todo),
+            actividad, vence, ahora);
+        if (correo is null) return;
+        await Entregar(NuevoCartero(), espacioId, correo, logo);
+        await db.SaveChangesAsync();
+    }
+
     public const string RolPrueba = "prueba de envío";
 
     /// <summary>

@@ -30,6 +30,11 @@ function correoDiario(usuario, {vencidas, pronto, riesgo, revisar = []}) {
   return {tipo: "diario", ejecuciones: vencidas, pronto, riesgo, revisar, para: [usuario.nombre], copia: [], rol: usuario.rol};
 }
 
+/* aviso a la líder de turno: una marca espera su aprobación y la demora ya cuenta (envío automático al marcar) */
+function correoAprobacion(ej, lider) {
+  return {tipo: "aprobacion", ejecuciones: [ej], para: [lider], copia: []};
+}
+
 /* lista del día de una analista (envío automático, si se activa para analistas) */
 function correoTareas(usuario, tareas) {
   return {tipo: "tareas", ejecuciones: tareas.vencidas, ...tareas, para: [usuario.nombre], copia: [], rol: usuario.rol};

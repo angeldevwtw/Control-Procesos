@@ -101,6 +101,7 @@ Se configura en la sección `Envio` de `appsettings.json`; lo que lleva claves v
 | `Smtp:CredencialesWindows` | `true` si el relay autentica con la cuenta de Windows del grupo de aplicaciones (el `UseDefaultCredentials` de IAT) |
 | `Graph:Inquilino`, `Graph:Cliente`, `Graph:Secreto` | Con `Via` `graph`: el registro de aplicación (abajo) |
 | `Analistas` | Si cada analista recibe su lista del día (`false`): vencidas, devueltas por la líder, vencen hoy y próximos 2 días hábiles, en ese orden y primero las de criticidad alta; incluye lo que cubre por la ausencia de otra persona y no le llega si está ausente o no tiene nada pendiente |
+| `AvisoAprobacion` | Si la líder de turno (o quien la reemplaza) recibe un correo en el momento en que le marcan algo que vence hoy o ya venció (`true`): la marca cuenta como cumplida el día de la aprobación, así que su demora la deja tarde o la hace escalar. Lo que vence después no lo manda (sale en el reporte diario), ni lo que marca la propia líder |
 
 **Por dónde sale.** En el servidor de IAT no hay relay de correo local y el puerto 25 de salida está cerrado; el 587 hacia `smtp.office365.com` sí está abierto, pero Microsoft retiró en 2026 el SMTP con usuario y clave en Office 365, así que lo que queda es un relay interno que IAT ofrezca o **Microsoft Graph** (recomendado):
 
