@@ -60,7 +60,7 @@ function seccionEquipo(c) {
     esDireccion() ? "Quién trabaja en el espacio, con su rol, coordinación, correo y cuenta. La líder de cada coordinación se asigna en «Coordinaciones y filiales»"
       : `Las analistas de ${u.coordinacion}: agrégalas, crea su cuenta, restablece su clave o desactívala cuando se vayan`,
     el("div", {class: "envoltura-tabla"}, el("table", {class: "tabla"},
-      el("thead", {}, el("tr", {}, ["Persona", "Rol", "Coordinación", "Correo", "Cuenta", "Actividades", ""].map(t => el("th", {}, t)))),
+      el("thead", {}, el("tr", {}, ["Persona", "Rol", "Coordinación", "Correo", "Cuenta", "Actividades", ""].map(t => el("th", {class: t === "Actividades" ? "num" : null}, t)))),
       el("tbody", {}, lista.map(x => el("tr", {class: x.editable || x.propia ? "clic" : "", onclick: x.editable || x.propia ? () => administrarPersonaModal(x) : null},
         el("td", {}, el("span", {class: "con-avatar"}, avatar(x.nombre, "chico"), x.nombre, x.propia ? [" ", etiqueta("Tú", "morado")] : null)),
         el("td", {}, nombreRol(x)), el("td", {}, x.coordinacion || "Todas"), el("td", {}, x.correo || el("span", {class: "gris"}, "Sin correo")),
@@ -167,7 +167,7 @@ function seccionEstructura(c) {
   const personas = coord => lista.filter(x => x.coordinacion === coord).length;
   c.append(tarjeta("Coordinaciones", "Cada una con su líder, que aprueba lo que marca su equipo. Puede quedar sin líder mientras se define: lo suyo lo revisa la dirección",
     el("div", {class: "envoltura-tabla"}, el("table", {class: "tabla"},
-      el("thead", {}, el("tr", {}, ["Coordinación", "Líder", "Actividades", "Personas", ""].map(t => el("th", {}, t)))),
+      el("thead", {}, el("tr", {}, ["Coordinación", "Líder", "Actividades", "Personas", ""].map(t => el("th", {class: t === "Actividades" || t === "Personas" ? "num" : null}, t)))),
       el("tbody", {}, Object.entries(CATALOGO.lideres).map(([nombre, lider]) => el("tr", {class: "clic", onclick: () => coordinacionModal(nombre, lider, lista)},
         el("td", {}, el("b", {}, nombre)), el("td", {}, lider || el("span", {class: "alerta-texto"}, "Sin líder")),
         el("td", {class: "num"}, fmtNum(actividades(nombre))), el("td", {class: "num"}, fmtNum(personas(nombre))),
