@@ -55,13 +55,18 @@ function seccionEquipo(c) {
   if (!CON_SERVIDOR) return seccionEquipoDemo(c);
   const lista = equipoCargado(c);
   if (!lista) return;
-  const u = APP.usuario;
-  c.append(tarjeta(plural(lista.length, "persona", "personas"),
+  const u = APP.usuario, f = APP.config, sinCoordinacion = "Dirección (sin coordinación)";
+  /* la dirección ve a todo el espacio: filtra por coordinación para revisar un equipo */
+  const deCoordinacion = x => x.coordinacion || sinCoordinacion;
+  const visibles = esDireccion() && f.equipoCoordinacion ? lista.filter(x => deCoordinacion(x) === f.equipoCoordinacion) : lista;
+  if (esDireccion()) c.append(el("div", {class: "filtros"}, campo("Coordinación",
+    selector([...new Set(lista.map(deCoordinacion))].sort(), f.equipoCoordinacion || "", v => { f.equipoCoordinacion = v; refrescar(); }, "Todas"))));
+  c.append(tarjeta(plural(visibles.length, "persona", "personas"),
     esDireccion() ? "Quién trabaja en el espacio, con su rol, coordinación, correo y cuenta. La líder de cada coordinación se asigna en «Coordinaciones y filiales»"
       : `Las analistas de ${u.coordinacion}: agrégalas, crea su cuenta, restablece su clave o desactívala cuando se vayan`,
     el("div", {class: "envoltura-tabla"}, el("table", {class: "tabla"},
       el("thead", {}, el("tr", {}, ["Persona", "Rol", "Coordinación", "Correo", "Cuenta", "Actividades", ""].map(t => el("th", {class: t === "Actividades" ? "num" : null}, t)))),
-      el("tbody", {}, lista.map(x => el("tr", {class: x.editable || x.propia ? "clic" : "", onclick: x.editable || x.propia ? () => administrarPersonaModal(x) : null},
+      el("tbody", {}, visibles.map(x => el("tr", {class: x.editable || x.propia ? "clic" : "", onclick: x.editable || x.propia ? () => administrarPersonaModal(x) : null},
         el("td", {}, el("span", {class: "con-avatar"}, avatar(x.nombre, "chico"), x.nombre, x.propia ? [" ", etiqueta("Tú", "morado")] : null)),
         el("td", {}, nombreRol(x)), el("td", {}, x.coordinacion || "Todas"), el("td", {}, x.correo || el("span", {class: "gris"}, "Sin correo")),
         el("td", {}, estadoCuentaEquipo(x)), el("td", {class: "num"}, fmtNum(x.actividades)),
