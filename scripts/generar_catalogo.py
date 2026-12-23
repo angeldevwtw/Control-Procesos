@@ -4,13 +4,14 @@ SCRIPT:         generar_catalogo.py
 DESARROLLADOR:  Ángel Ramos
 ÁREA:           Seguros de Empleados
 CREADO:         2026-11-24
-MODIFICADO:     2026-12-11
-VERSIÓN:        2.2.0
+MODIFICADO:     2026-12-22
+VERSIÓN:        2.3.0
 DESCRIPCIÓN:    Convierte las actividades priorizadas del check list (letra roja) en el catálogo que usa la demo, con la
                 fecha de entrega que respondieron los líderes; mientras no la confirmen, la actividad queda marcada
                 "fecha por confirmar" con la sugerida del check list o, si no hay, a fin de mes (o fin de quincena).
 ENTRADAS:       Insumos/check list actividades procesos empleados - priorización.xlsx;
-                Entregas/Fechas de entrega - actividades priorizadas.xlsx (si existe)
+                Entregas/Fechas de entrega - actividades priorizadas.xlsx (si existe);
+                Insumos/Actividades Empleados.xlsx (si existe: las adicionales de actividades_adicionales.py)
 SALIDAS:        mvp/js/datos/catalogo.js; Logs/catalogo.log
 DEPENDENCIAS:   openpyxl
 HISTORIAL:      1.0.0 (2026-11-24) catálogo de las 196 actividades del check list antiguo
@@ -18,15 +19,17 @@ HISTORIAL:      1.0.0 (2026-11-24) catálogo de las 196 actividades del check li
                       impiden la ejecución y la fecha de entrega
                 2.1.0 (2026-12-04) espacio País › Grupo empresarial › Empresa › Proyecto y filial que hace cada actividad
                 2.2.0 (2026-12-11) sin filial en el archivo de fechas, la hace Empleados (decisión del 11 dic, de momento)
+                2.3.0 (2026-12-22) suma las otras actividades en rojo (A101 en adelante) y la coordinación Servicio al Cliente
 """
 import json
 from datetime import datetime
 
+from actividades_adicionales import LIDER_SERVICIO_AL_CLIENTE, adicionales
 from checklist_priorizado import COORDINACION, FILIALES, MESES, RAIZ, clave, leer_fechas, leer_priorizadas, limpiar
 
 SALIDA = RAIZ / "mvp" / "js" / "datos" / "catalogo.js"
 LOG = RAIZ / "Logs" / "catalogo.log"
-LIDERES = {COORDINACION: "Juliana Zapata"}
+LIDERES = {COORDINACION: "Juliana Zapata", "Servicio al Cliente": LIDER_SERVICIO_AL_CLIENTE}
 # el espacio de este check list: cada País › Grupo empresarial › Empresa › Proyecto es un apartado aparte, sus datos no se cruzan
 CONTEXTO = {"pais": "Colombia", "grupo": "Grupo Cibest", "empresa": "Bancolombia", "proyecto": "Empleados"}
 ESPACIO = "co-grupo-cibest-bancolombia-empleados"
@@ -97,6 +100,7 @@ def main():
     respuestas = leer_fechas()
     actividades = [actividad_catalogo(a, respuestas.get(clave(a["hoja"], a["actividad_original"])))
                    for a in leer_priorizadas()]
+    actividades += adicionales()[0]
     catalogo = {"espacio": ESPACIO, "contexto": CONTEXTO, "filiales": list(FILIALES), "lideres": LIDERES, "actividades": actividades}
     # cada espacio se suma a window.ESPACIOS; datos/espacio.js elige cuál se usa
     SALIDA.write_text("(window.ESPACIOS = window.ESPACIOS || []).push(" + json.dumps(catalogo, ensure_ascii=False, indent=1) + ");\n",

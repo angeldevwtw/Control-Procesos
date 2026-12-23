@@ -13,7 +13,8 @@
   "Bancolombia"
  ],
  "lideres": {
-  "Operativa": "Juliana Zapata"
+  "Operativa": "Juliana Zapata",
+  "Servicio al Cliente": "Clara Inés Escobar"
  },
  "actividades": [
   {
@@ -908,6 +909,1434 @@
    "riesgos": "1. inconsistencias contables y tributarias 2. Reprocesos operativos de nómina",
    "obligacion": "En la OS está establecido: \"Aplicar las políticas de beneficios y modalidades de pago correspondientes a los productos adquiridos\"",
    "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado / Fallas en el aplicativo de transferencia WinSCP / No tener acceso al WinSCP"
+  },
+  {
+   "id": "A101",
+   "ramo": "Autos",
+   "proceso": "Facturación",
+   "actividad": "Solicitar envío de facturación a la aseguradora (Movimientos del mes)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Correo con solicitud de entrega facturas",
+   "entregable": "Relacion de Facturas y Notas crédito y XML",
+   "responsables": [
+    "Isabel Vidales"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del cronograma establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión del analista /Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A102",
+   "ramo": "Autos",
+   "proceso": "Facturación",
+   "actividad": "Recepcion facturas y XML y relacion de cobro (Movimientos del mes)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Relacion de Facturas y Notas crédito y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Isabel Vidales"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Mapfre/Allianz",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión de la aseguradora, novedades con el sistema de faturación de la aseguradora, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A103",
+   "ramo": "Autos",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Base de control datos empleado, vehículo, valores asegurados, primas",
+   "entregable": "Confirmación informacion facturacion empleado correcta (No se envía notificación, se trata de una verificación interna)",
+   "responsables": [
+    "Isabel Vidales"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado de póliza 2. Omisión de cobros 3. Pérdida de ingresos del banco por facturación incompleta a los empleados 4. Quejas de los empleados asociadas a los cobros de sus pólizas de autos",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A104",
+   "ramo": "Autos",
+   "proceso": "Facturación",
+   "actividad": "Revision facturacion por filial",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Base planta empleados",
+   "entregable": "Confirmacion que el empleado pertenece a la filial facturada",
+   "responsables": [
+    "Isabel Vidales"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. Cobro en filial errada 2. desconciliación contable",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / no contar con planta de empleados o tener una desactualizada"
+  },
+  {
+   "id": "A105",
+   "ramo": "Autos",
+   "proceso": "Informes",
+   "actividad": "Reporte Facturación de filiales Externas (Envío de facturas y relación de los empleados a los que corresponden las facturas)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "",
+   "entregable": "",
+   "responsables": [
+    "Isabel Vidales"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "",
+   "obligacion": "",
+   "factores": ""
+  },
+  {
+   "id": "A106",
+   "ramo": "Autos",
+   "proceso": "Informes",
+   "actividad": "Informe de beneficio Nequi para analista de facturación (Detalle del % que asume cada parte, banco y empleado)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Relación en excel del beneficio que otorga Nequi a cada empleado",
+   "entregable": "Correo con excel adjunto en el que se anexa el número de la póliza",
+   "responsables": [
+    "Isabel Vidales"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "No, es control interno",
+   "obligacion": "Omisión del analista / desconocimiento del proceso por parte del analista",
+   "factores": "No, es control interno"
+  },
+  {
+   "id": "A107",
+   "ramo": "Salud",
+   "proceso": "Facturación",
+   "actividad": "Solicitar envio de facturación (Movimientos del mes)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Correo con solicitud de entrega facturas, base de cartera de Sura",
+   "entregable": "Relacion de Facturas y Notas crédito y XML",
+   "responsables": [
+    "Manuela Zuluaga",
+    "Lorena Valencia"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del cronograma establecido por el banco",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A108",
+   "ramo": "Salud",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Base de control de salud y vigentes de aseguradora",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Manuela Zuluaga",
+    "Lorena Valencia"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado de póliza 2. No identificar oportunamente inconsistencias en las primas 3. Cobro de asegurados retirados 4. Omisión de cobro a asegurados vigentes",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A109",
+   "ramo": "Salud",
+   "proceso": "Informes",
+   "actividad": "Informe de beneficio Nequi para analista de facturación (Detalle del % que asume cada parte, banco y empleado)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Relación en excel del beneficio que otorga Nequi a cada empleado",
+   "entregable": "Correo con excel adjunto en el que se anexa el número de la póliza",
+   "responsables": [
+    "Manuela Zuluaga",
+    "Lorena Valencia"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. Incumplimiento de entrega de cifras al cliente",
+   "obligacion": "No, es control interno",
+   "factores": "Omisión del analista / desconocimiento del proceso por parte del analista"
+  },
+  {
+   "id": "A110",
+   "ramo": "Hogar voluntario",
+   "proceso": "Facturación",
+   "actividad": "Solicitar envio de facturación",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Correo con solicitud de entrega facturas",
+   "entregable": "Relacion de Facturas y Notas crédito y XML",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del cronograma establecido por el banco",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A111",
+   "ramo": "Hogar voluntario",
+   "proceso": "Facturación",
+   "actividad": "Recepcion facturas y XML y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Correo con las facturas, notas créditos y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Allianz",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión de la aseguradora, novedades con el sistema de faturación de la aseguradora, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A112",
+   "ramo": "Hogar voluntario",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Base de control de hogar y vigentes de aseguradora",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado de póliza",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A113",
+   "ramo": "Vida voluntaria",
+   "proceso": "Facturación",
+   "actividad": "Solicitar cierre del mes",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 4
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 4. Falta que la líder la confirme.",
+   "insumo": "Novedades recibidas ya gestionadas",
+   "entregable": "Correo con la solicitud del cierre del mes a la aseguradora",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A114",
+   "ramo": "Vida voluntaria",
+   "proceso": "Facturación",
+   "actividad": "Recepcion recibos y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Detalle en excel de cobro, relación de recibos y base de vigentes por filial",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión de la aseguradora, novedades con el sistema de faturación de la aseguradora, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A115",
+   "ramo": "Vida voluntaria",
+   "proceso": "Facturación",
+   "actividad": "Solicitud de facturas en PDF y XML a aseguradora",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Revision detallada de la facturación",
+   "entregable": "Correo solicitando los PDF de las facturas y sus XML correspondientes",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión de la aseguradora, novedades con el sistema de faturación de la aseguradora, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A116",
+   "ramo": "Vida voluntaria",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por filial (Pre-conciliación)",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Base de control de Vida Vol y vigentes de aseguradora",
+   "entregable": "Confirmación informacion facturacion por filial correcta",
+   "responsables": [
+    "Daniela Manco"
+   ],
+   "backup": "",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado a ls filial",
+   "obligacion": "Si",
+   "factores": "Omisión de la aseguradora, novedades con el sistema de faturación de la aseguradora, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A117",
+   "ramo": "Bicicletas",
+   "proceso": "Facturación",
+   "actividad": "Solicitar envio de facturación",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Correo con solicitud de entrega facturas",
+   "entregable": "Relacion de Facturas y Notas crédito y XML",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Isabel Vidales",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco",
+   "obligacion": "Si",
+   "factores": "Omisión del analista /Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A118",
+   "ramo": "Bicicletas",
+   "proceso": "Facturación",
+   "actividad": "Recepcion facturas y XML y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 5,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 5 días hábiles del mes» → del día hábil 1 al 5. Falta que la líder la confirme.",
+   "insumo": "Relacion de Facturas y Notas crédito y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Isabel Vidales",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión de la aseguradora, novedades con el sistema de faturación de la aseguradora, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A119",
+   "ramo": "Bicicletas",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 8,
+    "hasta": 14
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Segunda semana del mes» → del día 8 al 14. Falta que la líder la confirme.",
+   "insumo": "Base de control datos empleado, bicicleta, valores asegurados, primas",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Isabel Vidales",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado de póliza 2. Omisión de cobros 3. Pérdida de ingresos del banco por facturación incompleta a los empleados 4. Quejas de los empelados asociadas a los cobros de sus pólizas de autos",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A120",
+   "ramo": "Bicicletas",
+   "proceso": "Facturación",
+   "actividad": "Revision facturacion por filial",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 8,
+    "hasta": 14
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / Segunda semana del mes» → del día 8 al 14. Falta que la líder la confirme.",
+   "insumo": "Base planta empleados",
+   "entregable": "Confirmacion que el empleado pertenece a la filial facturada",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Isabel Vidales",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "1. Cobro en filial errada 2. desconciliación contable",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / no contar con planta de empleados o tener una desactualizada"
+  },
+  {
+   "id": "A121",
+   "ramo": "Bicicletas",
+   "proceso": "Facturación",
+   "actividad": "Entrega de facturacion al Analista de facturacion",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / De acuerdo con el cronograma del mes» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Facturacion recibida aseguradora y verificada",
+   "entregable": "Archivo Excel con la estructura de precobro. Facturas y notas crédito en formato PDF. Archivos XML correspondientes,",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Isabel Vidales",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "La entrega debe realizarse antes de la entrega de facturacion al Banco según cronograma",
+   "riesgos": "1. Mora con los pagos a las asguradoras. 2. PQRS por demoras en el envío de las cuentas de cobro a los empleados 3. Cartera de exfuncionarios",
+   "obligacion": "Si, por OS punto 2.1",
+   "factores": "Novedades con el sistema de facturación de la aseguradora / Información que llega tarde por parte de la aseguradora / tiempo insuficiente para la entrega"
+  },
+  {
+   "id": "A122",
+   "ramo": "Bicicletas",
+   "proceso": "Informes",
+   "actividad": "Conciliación de vigentes",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 22,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Última semana del mes» → del día 22 al 31. Falta que la líder la confirme.",
+   "insumo": "Informe de vigentes aseguradora y base de control de bicicletas",
+   "entregable": "Correo con los hallazgos a la aseguradora",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Isabel Vidales",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Sura",
+   "observaciones": "",
+   "riesgos": "1. Bicicletas sin cobertura / Demandas o reclamaciones por ausencia de cobertura no identificada oportunamente 2. Negociones en prestación de servicios y atención de siniestros 3. Errores en la información de la póliza 4. Pérdidas económicas para empleados y para el banco 5. Afectación reputacional frente a Bancolombia",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado / No disponibilidad de bases actualizadas de las aseguradoras / Ausencia del responsable sin respaldo capacitado / Errores en la información suministrada por las aseguradoras"
+  },
+  {
+   "id": "A123",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Facturación",
+   "actividad": "Reporte de novedades",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Novedades de inclusión, modificación y retiro recibidas durante el mes",
+   "entregable": "1. Allianz cargue de novedades mes vencido en Portal de Vida 2. Axa radicación de novedades mes vencido en ruta segura",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "AXA y Allianz",
+   "observaciones": "Un informe por cada compañía",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A124",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Facturación",
+   "actividad": "Recepcion facturas y XML y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 8,
+    "hasta": 14
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Segunda semana del mes» → del día 8 al 14. Falta que la líder la confirme.",
+   "insumo": "Correo con las facturas, notas créditos y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "AXA y Allianz",
+   "observaciones": "Se hace revisión por cada compañía",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión de las aseguradoras, novedades con el sistemas de faturación de las aseguradoras, novedades de envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A125",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 8,
+    "hasta": 14
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Segunda semana del mes» → del día 8 al 14. Falta que la líder la confirme.",
+   "insumo": "Base de control de deudores y relaciones de cobro de las compañías",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "AXA y Allianz",
+   "observaciones": "Se hace revisión por cada compañía",
+   "riesgos": "1. Cobro errado de póliza",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A126",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Facturación",
+   "actividad": "Entrega de facturacion al Analista de facturacion",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / De acuerdo con el cronograma del mes» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Facturacion recibida aseguradora y verificada",
+   "entregable": "Archivo Excel con la estructura de precobro. Facturas y notas crédito en formato PDF. Archivos XML correspondientes.",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "AXA y Allianz",
+   "observaciones": "Se realiza un precobro por cada compañía",
+   "riesgos": "1. Mora con los pagos a las asguradoras. 2. PQRS por demoras en el envío de las cuentas de cobro a los empleados 3. Cartera de exfuncionarios",
+   "obligacion": "Si, por OS punto 2.1",
+   "factores": "Novedades con el sistema de facturación de la aseguradora / Información que llega tarde por parte de la aseguradora / tiempo insuficiente para la entrega"
+  },
+  {
+   "id": "A127",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Informes",
+   "actividad": "Conciliación de vigentes",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 22,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Última semana del mes» → del día 22 al 31. Falta que la líder la confirme.",
+   "insumo": "Informe de vigentes aseguradoras y base de control de deduores",
+   "entregable": "Correo con los hallazgos a las aseguradoras",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "AXA y Allianz",
+   "observaciones": "Se hace una conciliación por cada aseguradora",
+   "riesgos": "1. Inmuebles sin cobertura ante eventos de alto impacto 2. Asegurados sin cobertura de la póliza de vida 3. Rechazo de indemnizaciones 4. Errores en la información de la póliza 5. Rechazos en la prestación de asistencias",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A128",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Informes",
+   "actividad": "Gestión de endosos Deudores póliza empleados",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 15,
+    "hasta": 21
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Tercera semana del mes» → del día 15 al 21. Falta que la líder la confirme.",
+   "insumo": "Relacion de inclusiones en colectiva con crédito Mixto (Crédito convencionado e Hipotecario para mismo inmueble)",
+   "entregable": "Correo con relacion de endosos incluidos y excluidos. Actualizacion de data en grupo Teams ENDOSOS EMPLEADOS Y ALTERNATIVOS 365",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "AXA",
+   "observaciones": "",
+   "riesgos": "1. Doble cobro de póliza de hogar. 2. PQRS asociadas al cobro de póliza en la cuota del crédito teniendo un endoso aprobado. 3. Coexistencia de pólizas",
+   "obligacion": "Si por anexo operativo",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A129",
+   "ramo": "Vida y hogar deudor",
+   "proceso": "Informes",
+   "actividad": "Seguimiento a endosos vencidos",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 15,
+    "hasta": 21
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Tercera semana del mes» → del día 15 al 21. Falta que la líder la confirme.",
+   "insumo": "Base de control de deudores",
+   "entregable": "Relación de endosos a los cuáles se les debe enviar comunicado solicitando la actualización del endoso",
+   "responsables": [
+    "Nelson Agudelo"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "",
+   "observaciones": "",
+   "riesgos": "1. Inmuebles sin cobertura ante eventos de alto impacto 2. Asegurados sin cobertura de la póliza de vida 3. Rechazo de indemnizaciones",
+   "obligacion": "Si por anexo operativo",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A130",
+   "ramo": "Servicio odontológico",
+   "proceso": "Facturación",
+   "actividad": "Reporte de novedades",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 1,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / Primer día hábil del mes» → el día hábil 1. Falta que la líder la confirme.",
+   "insumo": "Novedades de inclusión, modificación y retiro recibidas durante el mes",
+   "entregable": "2. Radicación de archivo de vigentes en ruta segura",
+   "responsables": [
+    "Yury Vanessa Gonzalez"
+   ],
+   "backup": "Lina Marcela Valencia",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Oral Home",
+   "observaciones": "Por correo se comparten Migos para que Oral Home genere la facturación",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A131",
+   "ramo": "Servicio odontológico",
+   "proceso": "Facturación",
+   "actividad": "Recepcion facturas y XML y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Relacion de Facturas y Notas crédito y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Yury Vanessa Gonzalez"
+   ],
+   "backup": "Lina Marcela Valencia",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Oral Home",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión del prestador, novedades con el sistema de faturación del aliado, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A132",
+   "ramo": "Servicio odontológico",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Base de control de Servicio odontológico",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Yury Vanessa Gonzalez"
+   ],
+   "backup": "Lina Marcela Valencia",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Oral Home",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado de póliza 2. Omisión de cobros 3. Pérdida de ingresos del banco por facturación incompleta a los empleados 4. Quejas de los empelados asociadas a los cobros de sus pólizas de autos",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A133",
+   "ramo": "Servicio odontológico",
+   "proceso": "Facturación",
+   "actividad": "Revision facturacion por filial",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Base planta empleados",
+   "entregable": "Confirmacion que el empleado pertenece a la filial facturada",
+   "responsables": [
+    "Yury Vanessa Gonzalez"
+   ],
+   "backup": "Lina Marcela Valencia",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Oral Home",
+   "observaciones": "",
+   "riesgos": "1. Cobro en filial errada 2. desconciliación contable",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / no contar con planta de empleados o tener una desactualizada"
+  },
+  {
+   "id": "A134",
+   "ramo": "Servicio odontológico",
+   "proceso": "Facturación",
+   "actividad": "Entrega de facturacion al Analista de facturacion",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / De acuerdo con el cronograma del mes» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Facturacion recibida de Oral Home y verificada",
+   "entregable": "Archivo Excel con la estructura de precobro. Facturas y notas crédito en formato PDF. Archivos XML correspondientes,",
+   "responsables": [
+    "Yury Vanessa Gonzalez"
+   ],
+   "backup": "Lina Marcela Valencia",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Oral Home",
+   "observaciones": "",
+   "riesgos": "1. Mora con los pagos al aliado. 2. PQRS por demoras en el envío de las cuentas de cobro a los empleados 3. Cartera de exfuncionarios",
+   "obligacion": "Si, por OS punto 2.1",
+   "factores": "Novedades con el sistema de facturación de la aseguradora / Información que llega tarde por parte de la aseguradora / tiempo insuficiente para la entrega"
+  },
+  {
+   "id": "A135",
+   "ramo": "Servicio exequial",
+   "proceso": "Facturación",
+   "actividad": "Recibir listados de grupos familiares activos en PREVER",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Listados en excel de los grupos familiares vigentes en PREVER al cierre del mes inmediatamente anterior",
+   "entregable": "Bases de datos listas para la conciliación",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente los listados con el detalle de los grupos familiares activos y que no se alcance a procesar dentro del crono grama establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A136",
+   "ramo": "Servicio exequial",
+   "proceso": "Facturación",
+   "actividad": "Conciliación de vigentes",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Listados en excel de los grupos familiares vigentes en PREVER y base de control de Servicio exequial",
+   "entregable": "Correo con los hallazgos a PREVER y relación de los valores a facturar",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "1. Empleados sin protección exequial. 2. Mascotas sin protección exequial. 3. Negación de servicios exequiales. 4. PQRS relacionadas con la no prestación de servicios",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A137",
+   "ramo": "Servicio exequial",
+   "proceso": "Informes",
+   "actividad": "Reporte de novedades manuales",
+   "periodicidad": "Quincenal",
+   "regla": {
+    "tipo": "quincenal",
+    "cortes": [
+     [
+      1,
+      15
+     ],
+     [
+      16,
+      30
+     ]
+    ]
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Quincenal / De acuerdo con el cronograma del mes (Anexo 1 - Primera y segunda quincena)» → entregas el 15 y el 30. Falta que la líder la confirme.",
+   "insumo": "Base de control de Servicio exequial",
+   "entregable": "Archivo plano txt Reporte concepto 2224",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "2. Reprocesos operativos de nómina 3. Inconformidad y reclamaciones de los empleados",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado / Fallas en el aplicativo de transferencia WinSCP / No tener acceso al WinSCP"
+  },
+  {
+   "id": "A138",
+   "ramo": "Servicio exequial",
+   "proceso": "Facturación",
+   "actividad": "Facturación filiales externas",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 7
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / Primera semana del mes» → del día 1 al 7. Falta que la líder la confirme.",
+   "insumo": "Relacion de Facturas y Notas crédito y XML y base de control de exequias",
+   "entregable": "Correo electrónico con Facturas, Notas crédito y XML",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "1. Mora con los pagos a las asguradoras.",
+   "obligacion": "Si",
+   "factores": "Novedades con el sistema del aliado / Información que llega tarde por parte del aliado / tiempo insuficiente para la entrega"
+  },
+  {
+   "id": "A139",
+   "ramo": "Servicio exequial",
+   "proceso": "Facturación",
+   "actividad": "Recepcion facturas y XML y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 16,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / Segunda quincena del mes» → del día 16 al 31. Falta que la líder la confirme.",
+   "insumo": "Correo con las facturas, notas créditos y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión de las aseguradoras, novedades con el sistemas de faturación de las aseguradoras, novedades de envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A140",
+   "ramo": "Servicio exequial",
+   "proceso": "Facturación",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Listados en excel de los grupos familiares vigentes en PREVER y base de control de Servicio exequial",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado de póliza",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A141",
+   "ramo": "Servicio exequial",
+   "proceso": "Facturación",
+   "actividad": "Entrega de facturacion al Analista de facturacion",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / De acuerdo con el cronograma del mes» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Facturacion recibida y verificada",
+   "entregable": "Cuadro en excel con la relación de facturación por filial. Facturas y notas crédito en formato PDF. Archivos XML correspondientes.",
+   "responsables": [
+    "Lina Marcela Valencia"
+   ],
+   "backup": "Juliana Zapata",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "PREVER",
+   "observaciones": "",
+   "riesgos": "1. Mora con los pagos al aliado.",
+   "obligacion": "Si, por OS punto 2.1",
+   "factores": "Novedades con el sistema de facturación del aliado / Información que llega tarde por parte del aliado / tiempo insuficiente para la entrega"
+  },
+  {
+   "id": "A142",
+   "ramo": "Asistencia médica domiciliaria",
+   "proceso": "Informes",
+   "actividad": "Reporte de novedades",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 3,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 3 días hábiles del mes» → del día hábil 1 al 3. Falta que la líder la confirme.",
+   "insumo": "Novedades de inclusión, modificación y retiro recibidas durante el mes",
+   "entregable": "2. Radicación de archivo de vigentes en ruta segura",
+   "responsables": [
+    "Lorena Valencia"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Emermédica",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco.",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A143",
+   "ramo": "Asistencia médica domiciliaria",
+   "proceso": "Informes",
+   "actividad": "Recepcion facturas y XML y relacion de cobro",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 5,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 5 días hábiles del mes» → del día hábil 1 al 5. Falta que la líder la confirme.",
+   "insumo": "Relacion de Facturas y Notas crédito y XML",
+   "entregable": "Revision detallada de la facturación",
+   "responsables": [
+    "Lorena Valencia"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Emermédica",
+   "observaciones": "",
+   "riesgos": "1. No recibir oportunamente el detalle de la facturación y que no se alcance a procesar dentro del crono grama establecido por el banco. 2. Si no hay revisión se puede generar un cobro errado al empleado",
+   "obligacion": "Si",
+   "factores": "Omisión del prestador, novedades con el sistema de faturación del aliado, novedadesde envío o recepción del correo electrónico"
+  },
+  {
+   "id": "A144",
+   "ramo": "Asistencia médica domiciliaria",
+   "proceso": "Informes",
+   "actividad": "Revision de relacion de facturacion aplicables por empleado",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 5,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 5 días hábiles del mes» → del día hábil 1 al 5. Falta que la líder la confirme.",
+   "insumo": "Base de control de Asistencia Médica Dominiciliaria",
+   "entregable": "Confirmación informacion facturacion empleado correcta",
+   "responsables": [
+    "Lorena Valencia"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Emermédica",
+   "observaciones": "",
+   "riesgos": "1. Cobro errado del plan 2. Omisión de cobros 3. Pérdida de ingresos del banco por facturación incompleta a los empleados 4. Quejas de los empelados asociadas a los cobros de su plan",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A145",
+   "ramo": "Asistencia médica domiciliaria",
+   "proceso": "Informes",
+   "actividad": "Revision facturacion por filial",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 5,
+    "habil": true
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Dentro de los primeros 5 días hábiles del mes» → del día hábil 1 al 5. Falta que la líder la confirme.",
+   "insumo": "Base planta empleados",
+   "entregable": "Confirmacion que el empleado pertenece a la filial facturada",
+   "responsables": [
+    "Lorena Valencia"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Emermédica",
+   "observaciones": "",
+   "riesgos": "1. Cobro en filial errada 2. desconciliación contable",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / no contar con planta de empleados o tener una desactualizada"
+  },
+  {
+   "id": "A146",
+   "ramo": "Asistencia médica domiciliaria",
+   "proceso": "Informes",
+   "actividad": "Entrega de facturacion al Analista de facturacion",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual / De acuerdo con el cronograma del mes» → del día 1 al 31. Falta que la líder la confirme.",
+   "insumo": "Facturacion recibida de Emermédica y verificada",
+   "entregable": "Archivo Excel con la estructura de precobro. Facturas y notas crédito en formato PDF. Archivos XML correspondientes,",
+   "responsables": [
+    "Lorena Valencia"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Emermédica",
+   "observaciones": "",
+   "riesgos": "1. Mora con los pagos al aliado. 3. Cartera de exfuncionarios",
+   "obligacion": "Si, por OS punto 2.1",
+   "factores": "Novedades con el sistema de facturación de la aseguradora / Información que llega tarde por parte de la aseguradora / tiempo insuficiente para la entrega"
+  },
+  {
+   "id": "A147",
+   "ramo": "Asistencia médica domiciliaria",
+   "proceso": "Informes",
+   "actividad": "Conciliación de vigentes",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 22,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /Última semana del mes» → del día 22 al 31. Falta que la líder la confirme.",
+   "insumo": "Listados en excel de los grupos familiares vigentes en Emermédica y base de control de Servicio exequial",
+   "entregable": "Correo con los hallazgos a Emermédica",
+   "responsables": [
+    "Lorena Valencia"
+   ],
+   "backup": "Manuela Zuluaga",
+   "coordinacion": "Operativa",
+   "filial": "Empleados",
+   "aseguradora": "Emermédica",
+   "observaciones": "",
+   "riesgos": "1. Empleados sin cobertura de la asistencia. 3. Negación de servicios de visita domiciliaria. 4. PQRS relacionadas con la no prestación de servicios",
+   "obligacion": "Si",
+   "factores": "Omisión del analista / tiempo insuficiente para la entrega / Ausencia del responsable sin respaldo capacitado"
+  },
+  {
+   "id": "A148",
+   "ramo": "Siniestros",
+   "proceso": "Conciliación",
+   "actividad": "Actualizar estados de base de siniestros generales",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 22,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual/cuarta semana (Cualquier día de la cuarta semana)» → del día 22 al 31. Falta que la líder la confirme.",
+   "insumo": "Consolidado de siniestros remitido por aseguradoras",
+   "entregable": "Base de control generales actualizada",
+   "responsables": [
+    "Lizeth Johana Gomez Gomez"
+   ],
+   "backup": "Carolaine Pulido Ramirez",
+   "coordinacion": "Servicio al Cliente",
+   "filial": "Empleados",
+   "aseguradora": "(AXA, Allianz y Sura)",
+   "observaciones": "Actualizar reservas, pagos, cierres y aperturas",
+   "riesgos": "Información desactualizada para seguimiento y reportes gerenciales",
+   "obligacion": "Sí",
+   "factores": "Bases incompletas, retraso de aseguradoras, errores de conciliación"
+  },
+  {
+   "id": "A149",
+   "ramo": "Siniestros",
+   "proceso": "Informe siniestralidad",
+   "actividad": "Consolidar informe de sinistralidad",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 22,
+    "hasta": 31
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual/cuarta semana» → del día 22 al 31. Falta que la líder la confirme.",
+   "insumo": "Informe consolidado de siniestralidad",
+   "entregable": "Informe validado y almacenado en OneDrive",
+   "responsables": [
+    "Carolaine Pulido Ramirez"
+   ],
+   "backup": "Lizeth Johana Gomez Gomez",
+   "coordinacion": "Servicio al Cliente",
+   "filial": "Empleados",
+   "aseguradora": "Todos los productos",
+   "observaciones": "Validar consistencia frente a periodos anteriores",
+   "riesgos": "Información gerencial incorrecta y toma de decisiones con datos errados",
+   "obligacion": "Sí",
+   "factores": "No recepción de informes, inconsistencias en la información"
+  },
+  {
+   "id": "A150",
+   "ramo": "Siniestros",
+   "proceso": "Conciliación",
+   "actividad": "Conciliación de siniestros abiertos y con reserva",
+   "periodicidad": "Mensual",
+   "regla": {
+    "tipo": "mensual",
+    "desde": 1,
+    "hasta": 7
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Mensual /primera semana (Miércoles)» → del día 1 al 7. Falta que la líder la confirme.",
+   "insumo": "Consolidados de reservas y siniestros abiertos",
+   "entregable": "Archivo conciliado y actualizado",
+   "responsables": [
+    "Carolaine Pulido Ramirez"
+   ],
+   "backup": "Lizeth Johana Gomez Gomez",
+   "coordinacion": "Servicio al Cliente",
+   "filial": "Empleados",
+   "aseguradora": "Todos los productos",
+   "observaciones": "Proceso en implementación",
+   "riesgos": "Falta de control sobre exposición económica y casos pendientes",
+   "obligacion": "Sí",
+   "factores": "Información insuficiente de aseguradoras, ausencia de metodología de conciliación"
+  },
+  {
+   "id": "A151",
+   "ramo": "Siniestros",
+   "proceso": "Conciliación",
+   "actividad": "Reporte de pagos y aperturas",
+   "periodicidad": "Semanal",
+   "regla": {
+    "tipo": "semanal",
+    "dias": [
+     5
+    ]
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Semanal/ viernes» → cada viernes. Falta que la líder la confirme.",
+   "insumo": "Actualizar estados de base de generales con Sura Vida",
+   "entregable": "Base de control actualizada",
+   "responsables": [
+    "Yehimy Silvana Pinta Fernandez"
+   ],
+   "backup": "Carolaine Pulido Ramirez",
+   "coordinacion": "Servicio al Cliente",
+   "filial": "Empleados",
+   "aseguradora": "Vida",
+   "observaciones": "Actualización semanal para seguimiento oportuno",
+   "riesgos": "Casos sin seguimiento o con estados incorrectos",
+   "obligacion": "Sí",
+   "factores": "Retraso en reporte de Sura, ausencia del responsable"
+  },
+  {
+   "id": "A152",
+   "ramo": "Siniestros",
+   "proceso": "Seguimiento casos críticos",
+   "actividad": "Seguimiento a casos críticos o VIP de siniestros",
+   "periodicidad": "Diaria",
+   "regla": {
+    "tipo": "diario"
+   },
+   "fechaPorConfirmar": true,
+   "comentarioFecha": "Del Excel: «Diario» → todos los días hábiles. Falta que la líder la confirme.",
+   "insumo": "Reporte de casos críticos, escalados o VIP informados por aseguradoras y áreas internas",
+   "entregable": "Base de seguimiento de casos críticos actualizada y gestión documentada",
+   "responsables": [
+    "Carolaine Pulido Ramirez"
+   ],
+   "backup": "Lizeth Johana Gomez Gomez",
+   "coordinacion": "Servicio al Cliente",
+   "filial": "Empleados",
+   "aseguradora": "Aseguradoras",
+   "observaciones": "Incluye seguimiento hasta cierre y validación de compromisos",
+   "riesgos": "Afectación reputacional, escalamiento a dirección, insatisfacción del empleado y falta de oportunidad en la atención",
+   "obligacion": "Sí",
+   "factores": "Falta de reporte por parte de aseguradoras, ausencia del responsable, información incompleta"
   }
  ]
 });

@@ -123,4 +123,18 @@ public class PruebasActividades(Servidor servidor)
         Assert.Equal("Entregable cambiado en la aplicación", Texto(catalogo.GetProperty("actividades").EnumerateArray().First(x => Texto(x, "id") == "A002"), "entregable"));
         Assert.Contains(catalogo.GetProperty("filiales").EnumerateArray(), f => f.GetString() == "Filial creada en la aplicación");
     }
+
+    [Fact]
+    public async Task Una_actividad_nueva_del_check_list_rige_desde_el_dia_en_que_se_importa()
+    {
+        var archivo = ArchivoCatalogo.Leer(Path.Combine(Servidor.Raiz, "mvp", "js", "datos", "catalogo.js"));
+        var nueva = archivo.Actividades[0] with { Id = "A100", Actividad = "Llega en una importación posterior", Responsables = ["Persona sin cuenta"], Backup = "" };
+        await servidor.Usar(s => ((ImportadorCatalogo)s.GetService(typeof(ImportadorCatalogo))!)
+            .Importar(archivo with { Actividades = [.. archivo.Actividades, nueva] }));
+
+        var catalogo = await (await servidor.Entrar("direccion")).Catalogo();
+        var importada = catalogo.GetProperty("actividades").EnumerateArray().First(x => Texto(x, "id") == "A100");
+        Assert.Equal(Permisos.Hoy().ToString("yyyy-MM-dd"), Texto(importada, "vigenteDesde"));
+        Assert.Equal(JsonValueKind.Null, catalogo.GetProperty("actividades").EnumerateArray().First(x => Texto(x, "id") == "A101").GetProperty("vigenteDesde").ValueKind);
+    }
 }

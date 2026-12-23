@@ -1,4 +1,5 @@
 using ControlProcesos.Datos;
+using ControlProcesos.Seguridad;
 using Microsoft.EntityFrameworkCore;
 
 namespace ControlProcesos.Catalogo;
@@ -10,6 +11,8 @@ public record ResultadoImportacion(string Espacio, int Nuevas, int Actualizadas,
 /// Las actividades que ya no vienen no se borran, porque pueden tener cumplimientos registrados; se informan para revisarlas.
 /// Las que se crearon o editaron en la aplicación ya no se tocan: desde ese momento mandan los cambios de la aplicación.
 /// Lo mismo con coordinaciones y filiales: solo se agregan las que no existan.
+/// Una actividad que llega a un espacio que ya se usa rige desde el día en que se importa (como al crearla en la aplicación),
+/// para que no aparezca vencida con fechas de antes de existir.
 /// </summary>
 public class ImportadorCatalogo(ContextoControl contexto)
 {
@@ -19,6 +22,7 @@ public class ImportadorCatalogo(ContextoControl contexto)
             .Include(e => e.Coordinaciones).Include(e => e.Filiales).Include(e => e.Actividades).ThenInclude(a => a.Responsables)
             .AsSplitQuery()
             .SingleOrDefaultAsync(e => e.Id == catalogo.Espacio);
+        var primeraCarga = espacio is null;
         if (espacio is null)
         {
             espacio = new Espacio
@@ -46,6 +50,7 @@ public class ImportadorCatalogo(ContextoControl contexto)
                 actividad = new Actividad
                 {
                     EspacioId = espacio.Id, Codigo = origen.Id, Ramo = "", Proceso = "", Nombre = "", Periodicidad = "", Regla = "", Coordinacion = "",
+                    VigenteDesde = origen.VigenteDesde is { } desde ? DateOnly.Parse(desde) : primeraCarga ? null : Permisos.Hoy(),
                 };
                 espacio.Actividades.Add(actividad);
                 nuevas++;

@@ -8,7 +8,7 @@ reportes por correo y asistente). Publicada en el IIS de IAT: https://affinityco
 | `servidor/` | La aplicación .NET 10 (API, base, envío de correos, asistente), sus pruebas y los scripts de despliegue. Ver `servidor/README.md` |
 | `mvp/` | La pantalla (HTML, CSS y JavaScript sin compilar). Al publicar queda en `wwwroot` |
 | `pruebas/` | Pruebas de las reglas de la pantalla (`node --test pruebas/`) |
-| `scripts/` | `generar_catalogo.py` (check list → `mvp/js/datos/catalogo.js`) y `generar_logo_correo.py` |
+| `scripts/` | `generar_catalogo.py` (check list → `mvp/js/datos/catalogo.js`), `actividades_adicionales.py` (las otras actividades en rojo de `Actividades Empleados.xlsx`, desde A101) y `generar_logo_correo.py` |
 | `azure-pipelines.yml` | Compilación y pruebas en Azure DevOps (deja el zip como artefacto) |
 
 ## Trabajo diario
